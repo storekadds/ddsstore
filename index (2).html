@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>DDS STORE | Gaming Top-Ups</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#14233a;--blue:#168cff;--gold:#e8b84d;--muted:#9aabc3;--white:#f5f8ff;--line:#263955}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#142b4c 0,transparent 38%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#080d18ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.4px}.mark{width:39px;height:39px;border-radius:12px;background:linear-gradient(140deg,var(--blue),#102b52);display:grid;place-items:center;color:white;font-weight:1000;box-shadow:0 5px 22px #168cff55}
+.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px}.nav a{color:var(--white);text-decoration:none;font-size:13px}
+.hero{padding:54px 0 36px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}
+.eyebrow{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:2px}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.02;margin:12px 0}.hero h1 span{color:var(--blue)}.hero p{color:var(--muted);line-height:1.7;max-width:590px}
+.hero-card{border:1px solid #31517a;border-radius:22px;padding:25px;background:linear-gradient(145deg,#142b49,#0d1524);box-shadow:0 18px 60px #0006}.hero-card strong{font-size:19px}.hero-card p{font-size:13px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:#c8d6e9;font-size:12px}
+section{padding:24px 0 38px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:17px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{background:var(--panel);border:1px solid var(--line);color:var(--white);padding:11px 16px;border-radius:12px;cursor:pointer;font-weight:750}.tab.active{background:#123b68;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.product{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;flex-direction:column;min-height:170px}
+.product .type{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:1.5px}.product h3{margin:10px 0 5px;font-size:20px}.product .price{font-size:23px;font-weight:900;margin:7px 0 14px}.product .price small{font-size:11px;color:var(--muted);font-weight:600}.product button,.primary{margin-top:auto;border:0;border-radius:11px;background:linear-gradient(100deg,#0877e8,#1552a1);color:white;font-weight:850;padding:12px;cursor:pointer}.product button:hover,.primary:hover{filter:brightness(1.15)}
+.note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:13px}
+.checkout{display:grid;grid-template-columns:1fr .85fr;gap:16px}.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.box h3{margin:0 0 16px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:#c6d4e8;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;background:#091321;border:1px solid #2b4261;border-radius:10px;color:white;padding:12px;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--blue)}
+.summary{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.summary b{color:var(--gold)}.pay{padding:13px;background:#0a1422;border:1px dashed #48658a;border-radius:12px;color:#c7d7ed;font-size:13px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17385d;border:1px solid #387ac0;padding:12px 16px;border-radius:12px;display:none;z-index:9;font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-card{display:none}.grid{grid-template-columns:repeat(2,1fr)}.checkout{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.nav{height:64px}.brand{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><div class="mark">DDS</div><div>DDS STORE<small>GAMING TOP-UPS</small></div></div>
+  <div style="display:flex;gap:16px;align-items:center"><a href="#order">ORDER ↗</a><a href="#track">TRACK ↗</a><a href="#admin" style="color:var(--gold)">ADMIN ↗</a></div>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div><div class="eyebrow">YOUR GAME. YOUR TOP-UP. YOUR STORE.</div>
+      <h1>LEVEL UP<br><span>WITHOUT THE WAIT.</span></h1>
+      <p>Top up your favourite games through DDS STORE. Choose a package, submit your player details and send your order for confirmation.</p>
+      <div class="pills"><span class="pill">✓ Manual order confirmation</span><span class="pill">✓ ETB pricing</span><span class="pill">✓ Customer support</span></div>
+    </div>
+    <div class="hero-card"><div class="eyebrow">WELCOME TO DDS</div><strong>Your eFootball top-up store.</strong><p>eFootball coins and special player packs in one clean, mobile-friendly shop.</p><div class="pills"><span class="pill">eFootball Coins</span><span class="pill">Player Packs</span></div></div>
+  </div>
+
+  <section id="shop">
+    <div class="section-head"><div><h2>eFootball store</h2><p>Choose a coin package or player pack to start your order.</p></div>
+      <div class="tabs"><span class="tab active">⚽ eFootball ONLY</span></div>
+    </div>
+    <div class="grid" id="products"></div>
+    <p class="note" id="gameNote">Prices are displayed in Ethiopian Birr (ETB). Confirm availability before payment.</p>
+  </section>
+
+  <section id="order">
+    <div class="section-head"><div><h2>Place your order</h2><p>Complete the details below. Your order opens in WhatsApp for confirmation.</p></div></div>
+    <div class="checkout">
+      <div class="box">
+        <h3>Customer & game details</h3>
+        <div class="field"><label for="game">Game</label><select id="game" onchange="syncGame()"><option value="eFootball">eFootball</option></select></div>
+        <div class="field"><label for="package">Package</label><select id="package" onchange="updateSummary()"></select></div>
+        <div class="field"><label for="konamiId">Konami ID (email)</label><input id="konamiId" type="email" autocomplete="off" placeholder="Your Konami ID email"></div>
+        <div class="field"><label for="konamiPass">Konami password</label><input id="konamiPass" type="password" autocomplete="off" placeholder="Your Konami ID password"></div>
+        <div class="field"><label for="name">Your name</label><input id="name" placeholder="Name"></div>
+        <div class="field"><label for="contact">Your phone / WhatsApp</label><input id="contact" placeholder="+251..."></div>
+        <div class="field"><label for="method">Payment method</label><select id="method"><option>EBBIR</option><option>Telebirr</option></select></div>
+        <button class="primary" style="width:100%" onclick="sendOrder()">SEND ORDER VIA WHATSAPP</button>
+        <div class="pay" id="lastOrder" style="display:none;margin-top:13px"></div>
+        <p class="note">Your Konami password is used only to process your top-up. It is not saved on this website. Change your password after your order is completed.</p>
+      </div>
+      <div class="box">
+        <h3>Order summary</h3>
+        <div class="summary"><span>Game</span><b id="sumGame">eFootball</b></div>
+        <div class="summary"><span>Package</span><b id="sumPackage">100 Coins</b></div>
+        <div class="summary"><span>Total</span><b id="sumPrice">222 ETB</b></div>
+        <h3 style="margin-top:22px">Payment instructions</h3>
+        <div class="pay"><b style="color:var(--gold)">Manual payment</b><br>Choose EBBIR or Telebirr in your order. The store owner will send the verified payment recipient and instructions directly before you pay. Do not transfer money to an unverified account.</div>
+        <p class="note">Orders are not automatic. Your top-up begins after payment and account details are checked by DDS STORE.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="track">
+    <div class="section-head"><div><h2>Track your order</h2><p>Enter the order code you received when you placed your order.</p></div></div>
+    <div class="box" style="max-width:560px">
+      <div class="field"><label for="trackCode">Order code</label><input id="trackCode" placeholder="DDS-XXXXXXXX" autocapitalize="characters" autocomplete="off"></div>
+      <button class="primary" style="width:100%" onclick="trackOrder()">CHECK STATUS</button>
+      <div class="pay" id="trackResult" style="display:none;margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section id="admin">
+    <div class="section-head"><div><h2>Private admin dashboard</h2><p>Store owner only. Orders from all customers appear here.</p></div></div>
+    <div class="box" id="adminGate">
+      <h3>🔐 Store owner login</h3>
+      <div class="field" id="adminEmailField"><label for="adminEmail">Admin email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Your admin email"></div>
+      <div class="field"><label for="adminPass">Admin password</label><input id="adminPass" type="password" autocomplete="current-password" placeholder="Your admin password"></div>
+      <button class="primary" style="width:100%" onclick="adminLogin()">UNLOCK DASHBOARD</button>
+      <p class="note" id="adminMsg">Sign in with the admin account you created in Firebase.</p>
+    </div>
+    <div class="box" id="adminPanel" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h3 style="margin:0">DDS STORE — Orders</h3><button class="tab" onclick="adminLogout()">LOCK</button>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <div class="product"><div class="type">TOTAL ORDERS</div><h3 id="orderCount">0</h3></div>
+        <div class="product"><div class="type">PENDING</div><h3 id="pendingCount">0</h3></div>
+        <div class="product"><div class="type">COMPLETED</div><h3 id="completedCount">0</h3></div>
+      </div>
+      <div style="overflow-x:auto;margin-top:18px">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:620px">
+          <thead><tr style="color:var(--gold);text-align:left"><th style="padding:10px">Order</th><th>Customer</th><th>Game / package</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="ordersBody"><tr><td colspan="6" style="padding:14px;color:var(--muted)">No local demo orders yet.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note" id="adminFootNote">Orders update live from the database. Konami passwords are never stored here; they only arrive in your WhatsApp chat.</p>
+    </div>
+  </section>
+
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> DDS STORE</span><span>BLACK • BLUE • GOLD | eFootball top-ups</span></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const products={
+ ef:[
+  {name:"Suarez Pack",price:350,type:"PLAYER PACK"},{name:"Casillas Pack",price:650,type:"PLAYER PACK"},
+  {name:"100 Coins",price:322},{name:"300 Coins",price:702},{name:"500 Coins",price:1082},
+  {name:"1,000 Coins",price:1997},{name:"2,000 Coins",price:3649},{name:"3,000 Coins",price:5104},
+  {name:"5,000 Coins",price:8064},{name:"10,000 Coins",price:14904},{name:"15,000 Coins",price:21938}
+ ],
+ pubg:[]
+};
+let current="ef";
+const money=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
+function showGame(g){current="ef";document.getElementById("game").value="eFootball";renderProducts();fillPackages();}
+function renderProducts(){
+ const el=document.getElementById("products");
+ el.innerHTML=products.ef.map((p,i)=>`<article class="product"><div class="type">EFOOTBALL • ${p.type||"COINS"}</div><h3>${p.name}</h3><div class="price">${money(p.price)} <small>ETB</small></div><button onclick="choosePackage(${i})">SELECT PACKAGE</button></article>`).join("");
+ document.getElementById("gameNote").textContent="Prices are displayed in Ethiopian Birr (ETB). Confirm availability before payment.";
+}
+function fillPackages(){
+ const sel=document.getElementById("package");
+ const list=document.getElementById("game").value==="eFootball"?products.ef:products.pubg;
+ sel.innerHTML=list.length?list.map((p,i)=>`<option value="${i}">${p.name} — ${money(p.price)} ETB</option>`).join(""):'<option value="">Select a test UC package</option>';
+ updateSummary();
+}
+function syncGame(){current="ef";document.getElementById("game").value="eFootball";renderProducts();fillPackages();}
+function choosePackage(i){current="ef";document.getElementById("game").value="eFootball";fillPackages();document.getElementById("package").value=String(i);updateSummary();document.getElementById("order").scrollIntoView({behavior:"smooth"});}
+function updateSummary(){const g=document.getElementById("game").value;const list=g==="eFootball"?products.ef:products.pubg;const p=list[Number(document.getElementById("package").value)];document.getElementById("sumGame").textContent=g;document.getElementById("sumPackage").textContent=p?p.name:"To be confirmed";document.getElementById("sumPrice").textContent=p?money(p.price)+" ETB":"Price on request";}
+function showToast(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",3000);}
+
+const ADMIN_KEY="dds_demo_admin_password";
+const ORDERS_KEY="dds_demo_orders";
+function readOrders(){try{return JSON.parse(localStorage.getItem(ORDERS_KEY)||"[]")}catch(e){return []}}
+/* ===== FIREBASE CONFIG: paste your values from Firebase console (Project settings > Your apps > Web app) ===== */
+window.DDS_FIREBASE={
+ apiKey:"PASTE_API_KEY",
+ authDomain:"PASTE_PROJECT_ID.firebaseapp.com",
+ projectId:"PASTE_PROJECT_ID",
+ storageBucket:"PASTE_PROJECT_ID.appspot.com",
+ messagingSenderId:"PASTE_SENDER_ID",
+ appId:"PASTE_APP_ID"
+};
+let cloudOrders=null, unwatch=null;
+const cloud=()=>window.ddsCloud||null;
+function showPanel(on){document.getElementById("adminPanel").style.display=on?"block":"none";document.getElementById("adminGate").style.display=on?"none":"block";}
+window.addEventListener("ddscloud",()=>{
+ document.getElementById("adminMsg").textContent="Sign in with the admin account you created in Firebase.";
+ cloud().onAuth(user=>{
+  if(unwatch){unwatch();unwatch=null;}
+  if(user){
+   showPanel(true);
+   unwatch=cloud().watch(list=>{cloudOrders=list;renderAdmin();},()=>{showToast("Could not load orders. This account is not allowed.");adminLogout();});
+  }else{cloudOrders=null;showPanel(false);}
+ });
+});
+async function adminLogin(){
+ const pass=document.getElementById("adminPass").value;
+ const msg=document.getElementById("adminMsg");
+ if(cloud()){
+  const email=document.getElementById("adminEmail").value.trim();
+  if(!email||!pass){msg.textContent="Enter your admin email and password.";return;}
+  try{await cloud().login(email,pass);document.getElementById("adminPass").value="";}
+  catch(e){msg.textContent="Login failed. Check your email and password.";}
+  return;
+ }
+ /* fallback demo mode when Firebase is not configured yet */
+ if(!pass){msg.textContent="Enter a password first.";return;}
+ const saved=localStorage.getItem(ADMIN_KEY);
+ if(!saved){localStorage.setItem(ADMIN_KEY,pass);}
+ else if(saved!==pass){msg.textContent="Incorrect password. Try again.";return;}
+ showPanel(true);
+ renderAdmin();
+}
+function adminLogout(){
+ if(cloud()){cloud().logout();}
+ cloudOrders=null;showPanel(false);document.getElementById("adminPass").value="";
+}
+function renderAdmin(){
+ const orders=cloudOrders||readOrders();
+ document.getElementById("orderCount").textContent=orders.length;
+ document.getElementById("pendingCount").textContent=orders.filter(o=>o.status==="Pending").length;
+ document.getElementById("completedCount").textContent=orders.filter(o=>o.status==="Completed").length;
+ const body=document.getElementById("ordersBody");
+ body.innerHTML=orders.length?orders.map((o,i)=>`<tr style="border-top:1px solid var(--line)"><td style="padding:10px">${o.id}</td><td>${escapeHtml(o.name)}<br><small style="color:var(--muted)">${escapeHtml(o.contact||"")} ${o.method?"· "+escapeHtml(o.method):""}</small></td><td>${escapeHtml(o.game)} / ${escapeHtml(o.package)}</td><td>${escapeHtml(o.price)}</td><td>${o.status}</td><td><select onchange="setOrderStatus(${i},this.value)" style="background:#091321;color:white;border:1px solid #2b4261;border-radius:8px;padding:7px">${["Pending","Processing","Completed","Cancelled"].map(s=>`<option${s===o.status?" selected":""}>${s}</option>`).join("")}</select></td></tr>`).join(""):'<tr><td colspan="6" style="padding:14px;color:var(--muted)">No local demo orders yet.</td></tr>';
+}
+function setOrderStatus(i,status){
+ if(cloudOrders){const o=cloudOrders[i];if(o&&cloud())cloud().setStatus(o.id,status).catch(()=>showToast("Could not update order."));return;}
+ const orders=readOrders();if(orders[i]){orders[i].status=status;localStorage.setItem(ORDERS_KEY,JSON.stringify(orders));renderAdmin();}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function newCode(){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";const r=new Uint32Array(8);crypto.getRandomValues(r);return "DDS-"+Array.from(r,x=>a[x%a.length]).join("");}
+function showLastOrder(code){
+ try{localStorage.setItem("dds_last_code",code);}catch(e){}
+ document.getElementById("trackCode").value=code;
+ const el=document.getElementById("lastOrder");
+ el.style.display="block";
+ el.innerHTML=`<b style="color:var(--gold)">Order sent!</b><br>Your order code: <b>${code}</b><br>Save this code to track your order. <a href="#track" style="color:var(--blue)">Track order ↗</a>`;
+}
+async function trackOrder(){
+ const code=document.getElementById("trackCode").value.trim().toUpperCase();
+ const box=document.getElementById("trackResult");
+ if(!code){showToast("Enter your order code.");return;}
+ box.style.display="block";box.textContent="Checking...";
+ let d=null;
+ try{d=cloud()?await cloud().track(code):(readOrders().find(o=>o.id===code)||null);}
+ catch(e){box.textContent="Could not check right now. Try again, or message us on WhatsApp.";return;}
+ if(!d){box.textContent="No order found with that code. Check the code and try again, or message us on WhatsApp.";return;}
+ const steps=["Pending","Processing","Completed"];
+ let html=`<b style="color:var(--gold)">${escapeHtml(code)}</b><br>Package: ${escapeHtml(d.package||"")}`;
+ if(d.createdAt){const dt=new Date(d.createdAt);if(!isNaN(dt))html+=`<br>Placed: ${escapeHtml(dt.toLocaleString())}`;}
+ if(d.status==="Cancelled"){html+=`<br><b style="color:#ff7b7b">Status: Cancelled</b><br>Message us on WhatsApp if you have questions.`;}
+ else{
+  const at=Math.max(0,steps.indexOf(d.status));
+  html+="<br>"+steps.map((s,i)=>`<span style="color:${i<=at?"var(--gold)":"var(--muted)"}">${i<=at?"✔":"○"} ${s}</span>`).join(" &nbsp;→&nbsp; ");
+  html+=`<br><b>Status: ${escapeHtml(d.status||"Pending")}</b>`;
+ }
+ box.innerHTML=html;
+}
+const qpTrack=new URLSearchParams(location.search).get("track");
+try{const lc=localStorage.getItem("dds_last_code");if(qpTrack||lc)document.getElementById("trackCode").value=(qpTrack||lc);}catch(e){}
+document.addEventListener("DOMContentLoaded",()=>{if(qpTrack)trackOrder();});
+function sendOrder(){
+ const g=document.getElementById("game").value, list=g==="eFootball"?products.ef:products.pubg, p=list[Number(document.getElementById("package").value)];
+ const name=document.getElementById("name").value.trim(), contact=document.getElementById("contact").value.trim(), method=document.getElementById("method").value;
+ const konamiId=document.getElementById("konamiId").value.trim(), konamiPass=document.getElementById("konamiPass").value;
+ if(!name||!contact){showToast("Please complete your name and contact number.");return;}
+ if(!konamiId||!konamiPass){showToast("Please enter your Konami ID and password.");return;}
+ const price=p?money(p.price)+" ETB":"Price to be confirmed";
+ const pkgName=p?p.name:"To be confirmed";
+ const code=newCode();
+ const msg=`Hello DDS STORE! I want to place an order.%0AOrder code: ${code}%0A%0AGame: ${encodeURIComponent(g)}%0APackage: ${encodeURIComponent(p?p.name:"PUBG UC test package")}%0APrice: ${encodeURIComponent(price)}%0AKonami ID: ${encodeURIComponent(konamiId)}%0AKonami password: ${encodeURIComponent(konamiPass)}%0AName: ${encodeURIComponent(name)}%0ACustomer contact: ${encodeURIComponent(contact)}%0APayment method: ${encodeURIComponent(method)}%0A%0APlease confirm availability and send payment instructions.`;
+ window.open("https://wa.me/251707432309?text="+msg,"_blank");
+ showLastOrder(code);
+ /* save the order (never the Konami password) */
+ if(cloud()){
+  cloud().saveOrder(code,{name:name.slice(0,100),contact:contact.slice(0,50),game:g,package:pkgName,price,method,status:"Pending"})
+   .catch(()=>showToast("Order sent on WhatsApp, but could not be saved to the dashboard."));
+ }else{
+  const localOrders=readOrders();
+  localOrders.unshift({id:code,name,contact,method,game:g,package:pkgName,price,status:"Pending",createdAt:new Date().toISOString()});
+  localStorage.setItem(ORDERS_KEY,JSON.stringify(localOrders));
+ }
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();fillPackages();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,serverTimestamp,onSnapshot,query,orderBy,doc,getDoc,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const cfg=window.DDS_FIREBASE;
+if(cfg&&cfg.apiKey&&!cfg.apiKey.startsWith("PASTE")){
+ const app=initializeApp(cfg),db=getFirestore(app),auth=getAuth(app);
+ window.ddsCloud={
+  saveOrder:(code,o)=>{const b=writeBatch(db);
+   b.set(doc(db,"orders",code),{...o,code,createdAt:serverTimestamp()});
+   b.set(doc(db,"tracking",code),{code,package:o.package,status:"Pending",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+   return b.commit();},
+  setStatus:(code,s)=>{const b=writeBatch(db);
+   b.update(doc(db,"orders",code),{status:s});
+   b.update(doc(db,"tracking",code),{status:s,updatedAt:serverTimestamp()});
+   return b.commit();},
+  track:async code=>{const s=await getDoc(doc(db,"tracking",code));if(!s.exists())return null;const d=s.data();
+   return {...d,createdAt:d.createdAt&&d.createdAt.toDate?d.createdAt.toDate().toISOString():null};},
+  login:(e,p)=>signInWithEmailAndPassword(auth,e,p),
+  logout:()=>signOut(auth),
+  onAuth:cb=>onAuthStateChanged(auth,cb),
+  watch:(cb,err)=>onSnapshot(query(collection(db,"orders"),orderBy("createdAt","desc")),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),err)
+ };
+ window.dispatchEvent(new Event("ddscloud"));
+}
+</script>
+</body></html>
